@@ -1,16 +1,38 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
+
+public enum SoundType
+{
+    GUN,
+    FOOTSTEP,
+    ENVIRONMENT,
+    INTERACTION,
+    PLAYERHURT,
+    ZOMBIEHURT,
+    BACKGROUND,
+}
+
+[RequireComponent(typeof(AudioSource))]
 public class AudioManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private AudioClip[] soundList;
+    private static AudioManager instance;
+    private AudioSource audioSource;
+
+    private void Awake()
     {
-        
+        instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
+    }
+    public static void PlaySound(SoundType sound, float volume = 1)
+    {
+        instance.audioSource.PlayOneShot(instance.soundList[(int)sound], volume);
+        //Debug.Log((int)sound);
     }
 }

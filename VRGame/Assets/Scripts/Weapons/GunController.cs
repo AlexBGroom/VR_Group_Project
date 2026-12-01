@@ -36,6 +36,7 @@ public class GunController : MonoBehaviour
         Vector3 targetForward = firePoint.transform.forward;
 
         RaycastHit hit;
+        AudioManager.PlaySound(SoundType.GUN);
 
         if (Physics.Raycast(firePoint.transform.position, targetForward, out hit))
         {

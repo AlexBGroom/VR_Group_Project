@@ -44,6 +44,7 @@ public class MeleeWeaponController : MonoBehaviour
                 recentlyHitObjects.Add(damageObj);
                 damageObj.TakeDamage(_weaponStats.damage, _weaponStats.weaponType);
                 StartCoroutine(targetReset(damageObj));
+                AudioManager.PlaySound(SoundType.ZOMBIEHURT);
             }
         }
     }
