@@ -13444,6 +13444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7763aaae53608744fae8148a1d29d530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyAnimator: {fileID: 0}
   takeDamageEffect: {fileID: 3499576983770306590, guid: 16ef92bd0904f5f4a912d543a5e68064, type: 3}
   maxHealth: 100
   moveSpeed: 2
@@ -26945,10 +26946,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 7342627890026421360, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 95f5f6cf5c537924e90ff5dd29e3f4b2, type: 2}
     - target: {fileID: 7871225776211896430, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.045516
