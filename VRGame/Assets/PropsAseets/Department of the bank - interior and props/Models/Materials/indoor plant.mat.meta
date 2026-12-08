@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 6a9287fdd10c2da4d8b71b3ec5a85b78
+timeCreated: 1533738492
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 125792
+  packageName: Department of the bank - interior and props
+  packageVersion: 2.0
+  assetPath: Assets/Department of the bank - interior and props/Models/Materials/indoor
+    plant.mat
+  uploadId: 626131

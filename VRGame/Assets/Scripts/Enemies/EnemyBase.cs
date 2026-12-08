@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyBase : MonoBehaviour, IDamageable
 {
+    [SerializeField] Animator enemyAnimator;
     [SerializeField] ParticleSystem takeDamageEffect;
 
     [Header("Core Stats")]
@@ -41,6 +42,18 @@ public class EnemyBase : MonoBehaviour, IDamageable
     
     protected virtual void Death()
     {
+        enemyAnimator.SetTrigger("Death");
         Destroy(gameObject); 
+    }
+
+    //Called when the enemy is aware of the player
+    void EnemyAgro()
+    {
+        enemyAnimator.SetTrigger("Moving");
+    }
+
+    void Attack()
+    {
+        enemyAnimator.SetTrigger("Attack");
     }
 }
