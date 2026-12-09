@@ -13444,12 +13444,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7763aaae53608744fae8148a1d29d530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  footstepSounds: []
+  visualize: 0
   enemyAnimator: {fileID: 0}
   takeDamageEffect: {fileID: 3499576983770306590, guid: 16ef92bd0904f5f4a912d543a5e68064, type: 3}
   maxHealth: 100
   moveSpeed: 2
   attackDamage: 10
   attackCooldown: 1.5
+  deathDestroyDelay: 3
   damageTakenMultiplier: 1
 --- !u!4 &1151205343
 Transform:
@@ -26985,6 +26988,14 @@ PrefabInstance:
     - target: {fileID: 7871225776211896430, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8794295920598452511, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8794295920598452511, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -4,6 +4,7 @@ using UnityEngine.XR;
 
 public class PlayerControllersManager : MonoBehaviour
 {
+    
     static UnityEngine.XR.InputDevice leftController;
     static UnityEngine.XR.InputDevice rightController;
 
@@ -41,5 +42,5 @@ public class PlayerControllersManager : MonoBehaviour
         {
             Debug.Log("Found more than one right hand!");
         }
-    }
+    } 
 }
