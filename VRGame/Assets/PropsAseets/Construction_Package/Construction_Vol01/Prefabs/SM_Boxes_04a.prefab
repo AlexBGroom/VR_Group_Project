@@ -208,7 +208,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8439465054566864794}
-  - component: {fileID: 4579724897969203716}
   m_Layer: 0
   m_Name: UCX_SM_Boxes_04a_polySurface8_LOD0
   m_TagString: Untagged
@@ -231,28 +230,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4036574344322354666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &4579724897969203716
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4689871715410424833}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2006884752230920335, guid: 716af6ca7c4ba0f41b1b93c27d27b94d, type: 3}
 --- !u!1 &7930509057895708665
 GameObject:
   m_ObjectHideFlags: 0
