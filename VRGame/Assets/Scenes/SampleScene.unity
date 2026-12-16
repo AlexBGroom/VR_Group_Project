@@ -15553,7 +15553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c01fbb533b2d7d84192af4d49ff04c20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stepDistance: 1.8
+  stepDistance: 0.8
   volume: 0.8
   minWalkSpeed: 0.7
 --- !u!143 &1373153121 stripped
