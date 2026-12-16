@@ -32,6 +32,7 @@ public class GunController : MonoBehaviour
     public void Shoot(ActivateEventArgs arg)
     {
         muzzleFlash.Play();
+        AudioManager.PlaySound(SoundType.GUN);
 
         Vector3 targetForward = firePoint.transform.forward;
 

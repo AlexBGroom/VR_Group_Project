@@ -7,41 +7,43 @@ public class PlayerFootsteps : MonoBehaviour
     [SerializeField] private float stepDistance = 1.8f;
     [SerializeField][Range(0f, 1f)] private float volume = 0.8f;
 
-    [Header("Testing / Simulator")]
-    [Tooltip("Enable this if footsteps don't play while using the XR Interaction Simulator.")]
-    [SerializeField] private bool ignoreGroundedCheck = true;
+    [Header("Head-Movement Filter")]
+    [Tooltip("Minimum horizontal speed (m/s) required to count as walking. Filters out head tilts.")]
+    [SerializeField] private float minWalkSpeed = 0.7f;
 
-    private CharacterController characterController;
     private Vector3 lastPosition;
     private float distanceTraveled;
 
     private void Start()
     {
-        characterController = GetComponent<CharacterController>();
         lastPosition = transform.position;
     }
 
     private void Update()
     {
-        // Skip grounded check if testing in Simulator or if no CharacterController is attached
-        if (!ignoreGroundedCheck && characterController != null && !characterController.isGrounded)
-        {
-            lastPosition = transform.position;
-            return;
-        }
-
-        // Track horizontal movement of the XR Origin (driven by both Simulator WASD and VR thumbsticks)
         Vector3 currentFlatPos = new Vector3(transform.position.x, 0f, transform.position.z);
         Vector3 lastFlatPos = new Vector3(lastPosition.x, 0f, lastPosition.z);
 
-        distanceTraveled += Vector3.Distance(currentFlatPos, lastFlatPos);
-        lastPosition = transform.position;
+        float frameDistance = Vector3.Distance(currentFlatPos, lastFlatPos);
+        float currentSpeed = frameDistance / Time.deltaTime;
 
-        if (distanceTraveled >= stepDistance)
+        // Only accumulate distance if moving faster than a casual head sway
+        if (currentSpeed >= minWalkSpeed)
         {
-            Debug.Log("Footstep triggered!");
-            AudioManager.PlaySound(SoundType.FOOTSTEP, volume);
-            distanceTraveled = 0f;
+            distanceTraveled += frameDistance;
+
+            if (distanceTraveled >= stepDistance)
+            {
+                AudioManager.PlaySound(SoundType.FOOTSTEP, volume);
+                distanceTraveled = 0f;
+            }
         }
+        else
+        {
+            // Slowly decay partial step progress when standing still
+            distanceTraveled = Mathf.MoveTowards(distanceTraveled, 0f, Time.deltaTime);
+        }
+
+        lastPosition = transform.position;
     }
 }
