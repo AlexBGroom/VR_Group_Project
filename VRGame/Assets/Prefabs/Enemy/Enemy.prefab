@@ -54,14 +54,16 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3881068797a38b24ca1aab981d167c99, type: 3}
   - {fileID: 8300000, guid: 5628d49afc9151b49aede4302fa0e870, type: 3}
   - {fileID: 8300000, guid: 704916a864fe36d4da96ef498a8264c5, type: 3}
+  deathSound: {fileID: 8300000, guid: b1fdd928a07710942853da4246054d07, type: 3}
+  hurtSound: {fileID: 0}
   visualize: 0
-  walking: 0
   enemyAnimator: {fileID: 7342627890026421360}
   takeDamageEffect: {fileID: 3499576983770306590, guid: 16ef92bd0904f5f4a912d543a5e68064, type: 3}
   maxHealth: 100
   moveSpeed: 2
   attackDamage: 10
   attackCooldown: 1.5
+  deathDestroyDelay: 3
   damageTakenMultiplier: 1
 --- !u!65 &4122755563508790855
 BoxCollider:
@@ -96,7 +98,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -141,7 +143,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0

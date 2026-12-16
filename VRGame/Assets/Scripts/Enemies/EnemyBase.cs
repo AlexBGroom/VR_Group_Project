@@ -8,6 +8,8 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     [Header("Setting")]
     public AudioClip[] footstepSounds;
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private AudioClip hurtSound;
 
     public bool visualize = false;
 
@@ -82,12 +84,23 @@ public class EnemyBase : MonoBehaviour, IDamageable
         {
             Death();
         }
+        else if (audioSource != null && hurtSound != null)
+        {
+            audioSource.pitch = Random.Range(0.95f, 1.05f);
+            audioSource.PlayOneShot(hurtSound);
+        }
     }
     
     protected virtual void Death()
     {
         if (isDead) return;
         isDead = true;
+
+        if (audioSource != null && deathSound !=null)
+        {
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(deathSound);
+        }
 
         if(enemyAnimator != null)
         {

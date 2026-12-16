@@ -4004,6 +4004,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 8300000, guid: b3473e77488d62c4686853813c7bba83, type: 3}
   - {fileID: 8300000, guid: 3890db30e72e4a24fa736d460089dd7f, type: 3}
+  - {fileID: 8300000, guid: b1fdd928a07710942853da4246054d07, type: 3}
   footstepClips:
   - {fileID: 8300000, guid: 5b7687385a0938c48867ffc2092bba04, type: 3}
   - {fileID: 8300000, guid: 117cf27cb04c7274896c730859854ccd, type: 3}
@@ -13029,6 +13030,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   footstepSounds: []
+  deathSound: {fileID: 0}
+  hurtSound: {fileID: 0}
   visualize: 0
   enemyAnimator: {fileID: 0}
   takeDamageEffect: {fileID: 3499576983770306590, guid: 16ef92bd0904f5f4a912d543a5e68064, type: 3}
@@ -26639,6 +26642,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4550478040952954364, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b1fdd928a07710942853da4246054d07, type: 3}
     - target: {fileID: 7871225776211896430, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.045516
@@ -26678,14 +26685,6 @@ PrefabInstance:
     - target: {fileID: 7871225776211896430, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8794295920598452511, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
-      propertyPath: m_PlayOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8794295920598452511, guid: 9279887a6526b59408c3996d542f3bee, type: 3}
-      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

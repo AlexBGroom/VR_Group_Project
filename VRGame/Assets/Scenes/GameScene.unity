@@ -10010,6 +10010,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2337039602407060933, guid: 267d4982463b7bc4ca65b2f2f4ebc422, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b1fdd928a07710942853da4246054d07, type: 3}
     - target: {fileID: 3519887312504398642, guid: 267d4982463b7bc4ca65b2f2f4ebc422, type: 3}
       propertyPath: requiredCard
       value: 

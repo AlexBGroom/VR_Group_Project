@@ -13,7 +13,8 @@ public enum SoundType
     BACKGROUND,
     CARDSCAN,
     SCANERROR,
-    MELEEWHOOSH
+    MELEEWHOOSH,
+    ZOMBIEDEATH
 }
 
 [RequireComponent(typeof(AudioSource))]
