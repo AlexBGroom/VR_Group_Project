@@ -26,9 +26,6 @@ public class PrefabLoadTrigger : MonoBehaviour
             {
                 return;
             }
-
-        Debug.Log("I am being activated");
-        Debug.Log("Rahhhhh");
         roomEffects.SetActive(true);
             
           
