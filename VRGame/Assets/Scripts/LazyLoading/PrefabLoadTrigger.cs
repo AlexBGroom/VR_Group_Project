@@ -32,10 +32,10 @@ public class PrefabLoadTrigger : MonoBehaviour
         Vector3 position = _prefabSpawnPoint != null ? _prefabSpawnPoint.position : transform.position;
         Quaternion rotation = _prefabSpawnPoint != null ? _prefabSpawnPoint.rotation : Quaternion.identity;
 
-        _LoadedAreaInstance = Instantiate(_areaPrefab, Vector3.zero, rotation);
+        _LoadedAreaInstance = Instantiate(_areaPrefab, position, rotation);
         // _LoadedAreaInstance.transform.parent = _prefabParent.transform;
 
-        _LoadedAreaInstance.transform.position = Vector3.zero;
+        // _LoadedAreaInstance.transform.position = Vector3.zero;
 
         StartCoroutine(DoorOpener());
 
