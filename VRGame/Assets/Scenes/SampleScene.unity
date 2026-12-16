@@ -268,6 +268,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5161989964646342875, guid: c18c2334d0f5bb94cbb090401535d577, type: 3}
   m_PrefabInstance: {fileID: 8312469332701707593}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &31205211 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1871513164696926227, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
+  m_PrefabInstance: {fileID: 1477307518176215009}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &31205212 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2319929472838424832, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
+  m_PrefabInstance: {fileID: 1477307518176215009}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &31205213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31205211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0d35ae1659f03479802c985091322d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swingTip: {fileID: 1614768068}
+  minSwingSpeed: 1.5
+  swingCooldown: 0.45
+  volume: 1
 --- !u!1 &38896352
 GameObject:
   m_ObjectHideFlags: 0
@@ -3977,6 +4003,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 8300000, guid: b3473e77488d62c4686853813c7bba83, type: 3}
+  - {fileID: 8300000, guid: 3890db30e72e4a24fa736d460089dd7f, type: 3}
   footstepClips:
   - {fileID: 8300000, guid: 5b7687385a0938c48867ffc2092bba04, type: 3}
   - {fileID: 8300000, guid: 117cf27cb04c7274896c730859854ccd, type: 3}
@@ -3984,8 +4011,18 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3881068797a38b24ca1aab981d167c99, type: 3}
   - {fileID: 8300000, guid: 5628d49afc9151b49aede4302fa0e870, type: 3}
   - {fileID: 8300000, guid: 704916a864fe36d4da96ef498a8264c5, type: 3}
-  minPitch: 0.92
-  maxPitch: 1.08
+  footstepMinPitch: 0.92
+  footstepMaxPitch: 1.08
+  whooshClips:
+  - {fileID: 8300000, guid: 3890db30e72e4a24fa736d460089dd7f, type: 3}
+  - {fileID: 8300000, guid: 5c06563fa8a5f4145a15cab997076c27, type: 3}
+  - {fileID: 8300000, guid: f4728e8e14cce2d47a6c59ee6e070241, type: 3}
+  - {fileID: 8300000, guid: 1a61dcfd74e224348a90351a57e6eac6, type: 3}
+  - {fileID: 8300000, guid: 5926319ca59f04840a49e6bdf9a696b7, type: 3}
+  - {fileID: 8300000, guid: ad570f120a4ea0448875cc590bba3ff0, type: 3}
+  - {fileID: 8300000, guid: e24bf85fcbbe00645ad2b462b1747f92, type: 3}
+  whooshMinPitch: 0.9
+  whooshMaxPitch: 1.12
 --- !u!82 &383953809
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9265,7 +9302,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 8155b168948adee498344f3808856e89, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -9309,7 +9346,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -17504,6 +17541,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5247370320252712128, guid: edf7650a2b18c2243b68ab54231e341b, type: 3}
   m_PrefabInstance: {fileID: 6641070977372071979}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1614768067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1614768068}
+  m_Layer: 0
+  m_Name: SwingTip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1614768068
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614768067}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.008, y: 1.342, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 31205212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1624025054
 GameObject:
   m_ObjectHideFlags: 0
@@ -24723,7 +24791,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2878065572222773306, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1888297950}
-    m_AddedComponents: []
+    - targetCorrespondingSourceObject: {fileID: 2319929472838424832, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1614768068}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1871513164696926227, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 31205213}
   m_SourcePrefab: {fileID: 100100000, guid: 373074d78f43c224dbebf3ebd2f5620a, type: 3}
 --- !u!1 &1548259228049893030
 GameObject:
