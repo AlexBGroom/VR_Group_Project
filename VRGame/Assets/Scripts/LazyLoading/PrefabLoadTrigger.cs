@@ -10,45 +10,47 @@ public class PrefabLoadTrigger : MonoBehaviour
     [SerializeField] private Transform _prefabSpawnPoint;
     [SerializeField] private string playerTag = "Player";
     [SerializeField] private GameObject _LoadedAreaInstance;
+    [SerializeField] private GameObject _prefabParent;
 
-    [Header("Door GameObject")]
+    [Header("GameObject")]
     [SerializeField] private GameObject firstDoor;
     [SerializeField] private GameObject secondDoor;
-
-    [Header("Lazy Doors")]
-    [SerializeField] private UnityEvent _doorTrigger;
+    [SerializeField] private GameObject roomEffects;
 
     [Header("Bools")]
     [SerializeField] private bool _isPrefabExisting;
 
-    private void OnButtonPress()
+    public void OnButtonPress()
     {
-        if(CompareTag(playerTag) && _LoadedAreaInstance == null)
-        {
-            if(_isPrefabExisting == true)
+          if(_isPrefabExisting == true)
             {
                 return;
             }
-            Vector3 position = _prefabSpawnPoint != null ? _prefabSpawnPoint.position : transform.position;
-            Quaternion rotation = _prefabSpawnPoint != null ? _prefabSpawnPoint.rotation : Quaternion.identity;
 
-            _LoadedAreaInstance = Instantiate(_areaPrefab, position, rotation);
+        Debug.Log("I am being activated");
+        Debug.Log("Rahhhhh");
+        roomEffects.SetActive(true);
+            
+          
+        Vector3 position = _prefabSpawnPoint != null ? _prefabSpawnPoint.position : transform.position;
+        Quaternion rotation = _prefabSpawnPoint != null ? _prefabSpawnPoint.rotation : Quaternion.identity;
 
-            _isPrefabExisting = true;
+        _LoadedAreaInstance = Instantiate(_areaPrefab, Vector3.zero, rotation);
+        // _LoadedAreaInstance.transform.parent = _prefabParent.transform;
 
-            RoomEffects();
-        }
+        _LoadedAreaInstance.transform.position = Vector3.zero;
+
+        StartCoroutine(DoorOpener());
+
+        _isPrefabExisting = true;
     }
 
-    private void RoomEffects()
-    {
-        _doorTrigger?.Invoke();
-    }
 
-
-     IEnumerator DoorOpener()
+    IEnumerator DoorOpener()
     {
         yield return new WaitForSeconds(8);
+
+        roomEffects.SetActive(false);
 
         secondDoor.SetActive(false);
     }
