@@ -11,7 +11,9 @@ public enum SoundType
     PLAYERHURT,
     ZOMBIEHURT,
     BACKGROUND,
-    CARDSCAN
+    CARDSCAN,
+    SCANERROR,
+    MELEEWHOOSH
 }
 
 [RequireComponent(typeof(AudioSource))]
@@ -21,12 +23,18 @@ public class AudioManager : MonoBehaviour
 
     [Header("Footstep Variations")]
     [SerializeField] private AudioClip[] footstepClips;
-    [SerializeField] private float minPitch = 0.92f;
-    [SerializeField] private float maxPitch = 1.08f;
+    [SerializeField] private float footstepMinPitch = 0.92f;
+    [SerializeField] private float footstepMaxPitch = 1.08f;
+
+    [Header("Melee Whoosh Variations")]
+    [SerializeField] private AudioClip[] whooshClips;
+    [SerializeField] private float whooshMinPitch = 0.90f;
+    [SerializeField] private float whooshMaxPitch = 1.12f;
 
     private static AudioManager instance;
     private AudioSource audioSource;
     private int lastFootstepIndex = -1;
+    private int lastWhooshIndex = -1;
 
     private void Awake()
     {
@@ -42,22 +50,32 @@ public class AudioManager : MonoBehaviour
     {
         if (sound == SoundType.FOOTSTEP && instance.footstepClips != null && instance.footstepClips.Length > 0)
         {
-            int index = Random.Range(0, instance.footstepClips.Length);
-
-            // Prevent playing the exact same clip twice in a row (when 2+ clips exist)
-            if (instance.footstepClips.Length > 1 && index == instance.lastFootstepIndex)
-            {
-                index = (index + 1) % instance.footstepClips.Length;
-            }
-
-            instance.lastFootstepIndex = index;
-            instance.audioSource.pitch = Random.Range(instance.minPitch, instance.maxPitch);
-            instance.audioSource.PlayOneShot(instance.footstepClips[index], volume);
+            instance.PlayRandomClip(instance.footstepClips, ref instance.lastFootstepIndex, instance.footstepMinPitch, instance.footstepMaxPitch, volume);
             return;
         }
 
-        // Reset pitch to normal for all other sounds (gunshots, UI, etc.)
+        if (sound == SoundType.MELEEWHOOSH && instance.whooshClips != null && instance.whooshClips.Length > 0)
+        {
+            instance.PlayRandomClip(instance.whooshClips, ref instance.lastWhooshIndex, instance.whooshMinPitch, instance.whooshMaxPitch, volume);
+            return;
+        }
+
+        // Reset pitch to normal for all single-clip sounds
         instance.audioSource.pitch = 1f;
         instance.audioSource.PlayOneShot(instance.soundList[(int)sound], volume);
+    }
+
+    private void PlayRandomClip(AudioClip[] clips, ref int lastIndex, float minPitch, float maxPitch, float volume)
+    {
+        int index = Random.Range(0, clips.Length);
+
+        if (clips.Length > 1 && index == lastIndex)
+        {
+            index = (index + 1) % clips.Length;
+        }
+
+        lastIndex = index;
+        audioSource.pitch = Random.Range(minPitch, maxPitch);
+        audioSource.PlayOneShot(clips[index], volume);
     }
 }
