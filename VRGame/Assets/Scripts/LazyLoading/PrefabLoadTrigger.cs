@@ -6,9 +6,7 @@ public class PrefabLoadTrigger : MonoBehaviour
 {
     [Header("Prefab Settings")]
     [SerializeField] private GameObject _areaPrefab;
-    [SerializeField] private GameObject _previousAreaPrefab;
     [SerializeField] private Transform _prefabSpawnPoint;
-    [SerializeField] private string playerTag = "Player";
     [SerializeField] private GameObject _LoadedAreaInstance;
     [SerializeField] private GameObject _prefabParent;
 
@@ -35,10 +33,7 @@ public class PrefabLoadTrigger : MonoBehaviour
         Vector3 position = _prefabSpawnPoint != null ? _prefabSpawnPoint.position : transform.position;
         Quaternion rotation = _prefabSpawnPoint != null ? _prefabSpawnPoint.rotation : Quaternion.identity;
 
-        _LoadedAreaInstance = Instantiate(_areaPrefab, Vector3.zero, rotation);
-        // _LoadedAreaInstance.transform.parent = _prefabParent.transform;
-
-        _LoadedAreaInstance.transform.position = Vector3.zero;
+        _LoadedAreaInstance = Instantiate(_areaPrefab, position, rotation);
 
         StartCoroutine(DoorOpener());
 
