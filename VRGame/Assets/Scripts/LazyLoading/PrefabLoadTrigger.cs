@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 
 public class PrefabLoadTrigger : MonoBehaviour
 {
@@ -9,6 +10,10 @@ public class PrefabLoadTrigger : MonoBehaviour
     [SerializeField] private Transform _prefabSpawnPoint;
     [SerializeField] private string playerTag = "Player";
     [SerializeField] private GameObject _LoadedAreaInstance;
+
+    [Header("Door GameObject")]
+    [SerializeField] private GameObject firstDoor;
+    [SerializeField] private GameObject secondDoor;
 
     [Header("Lazy Doors")]
     [SerializeField] private UnityEvent _doorTrigger;
@@ -30,12 +35,32 @@ public class PrefabLoadTrigger : MonoBehaviour
             _LoadedAreaInstance = Instantiate(_areaPrefab, position, rotation);
 
             _isPrefabExisting = true;
+
+            RoomEffects();
         }
     }
 
-    private void InstantiateChecker()
+    private void RoomEffects()
     {
-        
+        _doorTrigger?.Invoke();
     }
 
+
+     IEnumerator DoorOpener()
+    {
+        yield return new WaitForSeconds(8);
+
+        secondDoor.SetActive(false);
+    }
+
+
+    private void OnTriggerEnter()
+    {
+        secondDoor.SetActive(true);
+    }
+
+    private void OnTriggerExit()
+    {
+        firstDoor.SetActive(true);
+    }
 }
