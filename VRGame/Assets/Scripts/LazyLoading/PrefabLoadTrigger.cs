@@ -20,12 +20,6 @@ public class PrefabLoadTrigger : MonoBehaviour
     [Header("Bools")]
     [SerializeField] private bool _isPrefabExisting;
 
-    [Header("Sound references")]
-    [SerializeField] private AudioClip _deconSound;
-    [SerializeField] private float minPitch = 0.92f;
-    [SerializeField] private float maxPitch = 1.08f;
-    private AudioSource audioSource;
-
     public void OnButtonPress()
     {
           if(_isPrefabExisting == true)
@@ -33,7 +27,6 @@ public class PrefabLoadTrigger : MonoBehaviour
                 return;
             }
         roomEffects.SetActive(true);
-        audioSource.PlayOneShot(_deconSound);
             
           
         Vector3 position = _prefabSpawnPoint != null ? _prefabSpawnPoint.position : transform.position;
