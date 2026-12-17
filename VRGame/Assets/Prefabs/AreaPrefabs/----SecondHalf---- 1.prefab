@@ -10865,6 +10865,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3473257475675068318}
     m_Modifications:
+    - target: {fileID: 2416523304133227545, guid: 482dbe1a27557e247ba903cc70b7f342, type: 3}
+      propertyPath: securityCard
+      value: 
+      objectReference: {fileID: 11400000, guid: 80aa2e386f865644c8acb225a35c97db, type: 2}
     - target: {fileID: 4716730302294731632, guid: 482dbe1a27557e247ba903cc70b7f342, type: 3}
       propertyPath: m_Name
       value: SecurityCard
